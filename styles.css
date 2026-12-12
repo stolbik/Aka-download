@@ -333,4 +333,5 @@ footer {
   .section-head { align-items: start; }
   .latest { flex-direction: column; }
   .button.primary { width: 100%; }
+  .button.ghost { width: 100%; }
 }

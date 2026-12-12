@@ -4,6 +4,7 @@
   const API = `https://api.github.com/repos/${REPO}/releases?per_page=100`;
   const list = document.getElementById("release-list");
   const latestButton = document.getElementById("latest-download");
+  const latestSource = document.getElementById("latest-source");
   const latestMeta = document.getElementById("latest-meta");
 
   const fmtDate = new Intl.DateTimeFormat("ru-RU", {
@@ -156,6 +157,13 @@
     if (apk) {
       latestButton.href = apk.browser_download_url;
       latestMeta.textContent = `${latest.name || latest.tag_name} · APK · ${humanSize(apk.size)}`;
+    }
+    const zip = latest.assets.find((a) => /\.zip$/i.test(a.name));
+    if (zip) {
+      latestSource.href = zip.browser_download_url;
+      latestSource.textContent = `Исходники (ZIP) · ${humanSize(zip.size)}`;
+    } else {
+      latestSource.hidden = true;
     }
   }
 

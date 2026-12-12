@@ -1,0 +1,81 @@
+name: Aka build bridge
+on:
+  push:
+    branches: [aka-build]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: stolbik/Aka
+          ref: main
+          ssh-key: ${{ secrets.AKA_DEPLOY_KEY }}
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: "platform-tools platforms;android-36 build-tools;35.0.0"
+
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic
+
+      - name: Decode stable Aka signing key
+        env:
+          AKA_KEYSTORE_B64: ${{ secrets.AKA_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$AKA_KEYSTORE_B64" ]; then
+            mkdir -p "$RUNNER_TEMP/aka"
+            printf '%s' "$AKA_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/aka/aka-debug.jks"
+            echo "AKA_STORE_FILE=$RUNNER_TEMP/aka/aka-debug.jks" >> "$GITHUB_ENV"
+          else
+            echo "::warning::AKA_KEYSTORE_B64 не задан: APK будет подписан случайным debug-ключом."
+          fi
+
+      - name: Fetch Piper voice model
+        run: bash tools/voice-models/fetch_piper.sh
+
+      - name: Build side-by-side debug APK
+        env:
+          AKA_STORE_PASSWORD: ${{ secrets.AKA_KEYSTORE_PASSWORD }}
+          AKA_KEY_PASSWORD: ${{ secrets.AKA_KEY_PASSWORD }}
+        run: |
+          ARGS=""
+          if [ -n "${AKA_STORE_FILE:-}" ]; then
+            ARGS="-PakaStoreFile=$AKA_STORE_FILE -PakaStorePassword=$AKA_STORE_PASSWORD -PakaKeyAlias=aka -PakaKeyPassword=$AKA_KEY_PASSWORD"
+          fi
+          ./gradlew :app:assembleDebug -PdevInstall $ARGS --stacktrace
+
+      - uses: actions/upload-artifact@v7
+        id: artifact
+        continue-on-error: true
+        with:
+          name: Aka-Dev-debug-APK
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload APK to draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="aka-dev-apk"
+          if ! gh api --paginate "repos/${GITHUB_REPOSITORY}/releases?per_page=100" \
+              --jq '.[].tag_name' | grep -Fxq "$tag"; then
+            gh release create "$tag" --draft --title "Aka Dev APK" \
+              --notes "Сборка Аки из приватного репозитория. Скачать: gh release download $tag"
+          fi
+          gh release upload "$tag" app/build/outputs/apk/debug/*.apk --clobber
+          echo "APK: https://github.com/${GITHUB_REPOSITORY}/releases/tag/${tag}" >> "$GITHUB_STEP_SUMMARY"

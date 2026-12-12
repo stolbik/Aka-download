@@ -111,10 +111,34 @@
     return card;
   }
 
+  function versionKey(tag) {
+    const match = (tag || "").match(/^v?(\d+)\.(\d+)\.(\d+)(?:-(\d+))?/i);
+    if (!match) return [0, 0, 0, 0, tag || ""];
+    return [
+      Number(match[1]),
+      Number(match[2]),
+      Number(match[3]),
+      Number(match[4] || 0),
+      tag || "",
+    ];
+  }
+
+  function compareReleases(a, b) {
+    const ka = versionKey(a.tag_name);
+    const kb = versionKey(b.tag_name);
+    for (let i = 0; i < ka.length; i++) {
+      if (ka[i] === kb[i]) continue;
+      return ka[i] < kb[i] ? 1 : -1;
+    }
+    return 0;
+  }
+
   function render(releases) {
-    const published = releases.filter(
-      (r) => !r.draft && (r.assets || []).some((a) => /\.apk$/i.test(a.name)),
-    );
+    const published = releases
+      .filter(
+        (r) => !r.draft && (r.assets || []).some((a) => /\.apk$/i.test(a.name)),
+      )
+      .sort(compareReleases);
     if (!published.length) {
       list.replaceChildren(
         el("p", "note", "Релизов пока нет. Загляни позже или открой архив на GitHub."),

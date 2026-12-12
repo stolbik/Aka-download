@@ -74,8 +74,8 @@ jobs:
           tag="aka-dev-apk"
           if ! gh api --paginate "repos/${GITHUB_REPOSITORY}/releases?per_page=100" \
               --jq '.[].tag_name' | grep -Fxq "$tag"; then
-            gh release create "$tag" --draft --title "Aka Dev APK" \
+            gh release create "$tag" -R "$GITHUB_REPOSITORY" --draft --title "Aka Dev APK" \
               --notes "Сборка Аки из приватного репозитория. Скачать: gh release download $tag"
           fi
-          gh release upload "$tag" app/build/outputs/apk/debug/*.apk --clobber
+          gh release upload "$tag" -R "$GITHUB_REPOSITORY" app/build/outputs/apk/debug/*.apk --clobber
           echo "APK: https://github.com/${GITHUB_REPOSITORY}/releases/tag/${tag}" >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0f14">
+  <title>Ака — скачать голосового помощника</title>
+  <meta name="description" content="Все версии Аки: APK для установки на Android и исходники для сборки.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎙️</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./">
+      <span class="brand-mark">А</span>
+      <span>Ака</span>
+    </a>
+    <nav>
+      <a href="#releases">Все версии</a>
+      <a href="#install">Установка</a>
+      <a href="#source">Исходники</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-glow"></div>
+      <p class="eyebrow">Офлайн-помощник для Android</p>
+      <h1>Ака<br><span>всегда рядом</span></h1>
+      <p class="lead">
+        Голосом открывает приложения, ставит будильник и напоминания, ведёт заметки и покупки,
+        считает, играет и смотрит в камеру. Без интернета и без API-ключа.
+      </p>
+      <div class="latest">
+        <a id="latest-download" class="button primary" href="https://github.com/stolbik/Aka-download/releases/latest">
+          Скачать последнюю версию
+        </a>
+        <span id="latest-meta" class="latest-meta">APK · Android 10+</span>
+      </div>
+      <p class="tiny">Файл сохранится в «Загрузки». Установка — вручную, разрешение на установку APK нужно дать один раз.</p>
+    </section>
+
+    <section class="features" aria-label="Возможности">
+      <div class="feature"><span>🎙️</span><h3>Голос и текст</h3><p>Работает офлайн, без облака и ключей.</p></div>
+      <div class="feature"><span>⏰</span><h3>Будильник и таймер</h3><p>Напоминания, секундомер, время в городах.</p></div>
+      <div class="feature"><span>📝</span><h3>Заметки и покупки</h3><p>Списки, которые всегда под рукой.</p></div>
+      <div class="feature"><span>📷</span><h3>Камера</h3><p>Опишет, что видит, и прочитает текст.</p></div>
+      <div class="feature"><span>🎲</span><h3>Игры</h3><p>«Угадай число» и «Камень, ножницы, бумага».</p></div>
+      <div class="feature"><span>🧮</span><h3>Расчёты</h3><p>Калькулятор, единицы, даты, ИМТ.</p></div>
+    </section>
+
+    <section id="releases" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Архив</p>
+          <h2>Все версии</h2>
+        </div>
+        <p class="section-note">Dev-сборки. Ставятся поверх друг друга, данные сохраняются.</p>
+      </div>
+      <div id="release-list" class="release-list" aria-live="polite">
+        <noscript>
+          <p>Для списка версий нужен JavaScript. <a href="https://github.com/stolbik/Aka-download/releases">Открыть все релизы на GitHub</a>.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <section id="install" class="section">
+      <p class="eyebrow">Как установить</p>
+      <h2>Три шага</h2>
+      <ol class="steps">
+        <li><strong>Скачай APK</strong><span>Кнопка выше или любая версия из архива. Файл попадёт в «Загрузки».</span></li>
+        <li><strong>Открой файл</strong><span>Если Android спросит, разреши установку из этого источника.</span></li>
+        <li><strong>Готово</strong><span>Новая версия ставится поверх старой. Настройки и данные остаются.</span></li>
+      </ol>
+      <p class="note">APK — это готовое приложение. ZIP с исходниками нужен разработчикам для сборки, а не для установки.</p>
+    </section>
+
+    <section id="source" class="section">
+      <p class="eyebrow">Для разработчиков</p>
+      <h2>Исходники</h2>
+      <p class="lead small">
+        ZIP содержит проект Gradle: код приложения, зависимости, wrapper и workflow сборки.
+        Собрать можно так:
+      </p>
+      <pre><code>unzip Aka-*-src.zip
+cd Aka-*
+./gradlew :app:assembleDebug -PdevInstall</code></pre>
+      <p class="note">Исходники доступны для версий, у которых в архиве есть кнопка «Исходники (ZIP)».</p>
+    </section>
+
+    <section class="section faq">
+      <p class="eyebrow">Вопросы</p>
+      <h2>Коротко</h2>
+      <details>
+        <summary>Это безопасно?</summary>
+        <p>Это dev-сборки без рекламы и трекеров. Ставь только если доверяешь источнику. SHA-256 каждой версии указан в архиве.</p>
+      </details>
+      <details>
+        <summary>Почему файл такой большой?</summary>
+        <p>Внутри APK лежат офлайн-модели и голоса, поэтому приложение работает без интернета.</p>
+      </details>
+      <details>
+        <summary>Чем ZIP отличается от APK?</summary>
+        <p>APK устанавливается на телефон. ZIP — архив с исходным кодом, его распаковывают и собирают в APK.</p>
+      </details>
+      <details>
+        <summary>Куда сохраняется файл?</summary>
+        <p>В стандартную папку «Загрузки» (Download). Открыть можно через файловый менеджер или уведомление о загрузке.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <span>Ака · dev-сборки</span>
+    <a href="https://github.com/stolbik/Aka-download">GitHub</a>
+  </footer>
+
+  <script src="releases.js"></script>
+</body>
+</html>

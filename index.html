@@ -4,120 +4,339 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0f14">
-  <title>Ака — скачать голосового помощника</title>
-  <meta name="description" content="Все версии Аки: APK для установки на Android и исходники для сборки.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  <title>Ака — голосовой помощник</title>
+  <meta name="description" content="Ака — офлайн-голосовой помощник для Android. Сайт в разработке: демо-чат, баг-репорты и статус проекта.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎙️</text></svg>">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip" href="#main">К содержанию</a>
+
   <header class="top">
-    <a class="brand" href="./">
+    <a class="brand" href="#top" aria-label="Ака, на главную">
       <span class="brand-mark">А</span>
       <span>Ака</span>
     </a>
-    <nav>
-      <a href="#releases">Все версии</a>
-      <a href="#install">Установка</a>
-      <a href="#source">Исходники</a>
+    <nav aria-label="Разделы сайта">
+      <a href="#aka">Ака</a>
+      <a href="#chat">Чат</a>
+      <a href="#bugs">Баги</a>
+      <a href="#status">Разработка</a>
+      <a href="#account">Кабинет</a>
+      <a href="#security">Защита</a>
     </nav>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="hero-glow"></div>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-glow" aria-hidden="true"></div>
       <p class="eyebrow">Офлайн-помощник для Android</p>
-      <h1>Ака<br><span>всегда рядом</span></h1>
+      <h1>Ака</h1>
       <p class="lead">
         Голосом открывает приложения, ставит будильник и напоминания, ведёт заметки и покупки,
         считает, играет и смотрит в камеру. Без интернета и без API-ключа.
       </p>
-      <div class="latest">
-        <a id="latest-download" class="button primary" href="https://github.com/stolbik/Aka-download/releases/latest">
-          Скачать последнюю версию
-        </a>
-        <a id="latest-source" class="button ghost" href="https://github.com/stolbik/Aka-download/releases">
-          Исходники (ZIP)
-        </a>
-        <span id="latest-meta" class="latest-meta">APK · Android 10+</span>
+
+      <div class="notice" role="alert">
+        <strong>Важно.</strong>
+        Извините сейчас очень много багов и релиза ещё не было как только релиз будет то тут появится тут
       </div>
-      <p class="tiny">Файл сохранится в «Загрузки». Установка — вручную, разрешение на установку APK нужно дать один раз.</p>
+
+      <div class="hero-actions">
+        <a class="button primary" href="#chat">Попробовать демо-чат</a>
+        <button class="button ghost" type="button" disabled aria-disabled="true">Скачать APK — скоро</button>
+      </div>
+      <p class="tiny">Публичной сборки пока нет. Сайт — демо и витрина разработки.</p>
     </section>
 
-    <section class="features" aria-label="Возможности">
-      <div class="feature"><span>🎙️</span><h3>Голос и текст</h3><p>Работает офлайн, без облака и ключей.</p></div>
-      <div class="feature"><span>⏰</span><h3>Будильник и таймер</h3><p>Напоминания, секундомер, время в городах.</p></div>
-      <div class="feature"><span>📝</span><h3>Заметки и покупки</h3><p>Списки, которые всегда под рукой.</p></div>
-      <div class="feature"><span>📷</span><h3>Камера</h3><p>Опишет, что видит, и прочитает текст.</p></div>
-      <div class="feature"><span>🎲</span><h3>Игры</h3><p>«Угадай число» и «Камень, ножницы, бумага».</p></div>
-      <div class="feature"><span>🧮</span><h3>Расчёты</h3><p>Калькулятор, единицы, даты, ИМТ.</p></div>
-    </section>
-
-    <section id="releases" class="section">
+    <section id="aka" class="section">
       <div class="section-head">
         <div>
-          <p class="eyebrow">Архив</p>
-          <h2>Все версии</h2>
+          <p class="eyebrow">О проекте</p>
+          <h2>Что такое Ака</h2>
         </div>
-        <p class="section-note">Dev-сборки. Ставятся поверх друг друга, данные сохраняются.</p>
+        <p class="section-note">Голосовой помощник, который считает всё на телефоне и не отправляет данные в облако.</p>
       </div>
-      <div id="release-list" class="release-list" aria-live="polite">
-        <noscript>
-          <p>Для списка версий нужен JavaScript. <a href="https://github.com/stolbik/Aka-download/releases">Открыть все релизы на GitHub</a>.</p>
-        </noscript>
+
+      <div class="features">
+        <article class="feature">
+          <span aria-hidden="true">🎙️</span>
+          <h3>Голос и текст</h3>
+          <p>Понимает команды и отвечает вслух. Работает офлайн.</p>
+        </article>
+        <article class="feature">
+          <span aria-hidden="true">⏰</span>
+          <h3>Будильник и таймер</h3>
+          <p>Напоминания, секундомер и время в городах.</p>
+        </article>
+        <article class="feature">
+          <span aria-hidden="true">📝</span>
+          <h3>Заметки и покупки</h3>
+          <p>Списки, которые всегда под рукой.</p>
+        </article>
+        <article class="feature">
+          <span aria-hidden="true">📷</span>
+          <h3>Камера</h3>
+          <p>Опишет, что видит, и прочитает текст.</p>
+        </article>
+        <article class="feature">
+          <span aria-hidden="true">🎲</span>
+          <h3>Игры</h3>
+          <p>«Угадай число» и «Камень, ножницы, бумага».</p>
+        </article>
+        <article class="feature">
+          <span aria-hidden="true">🧮</span>
+          <h3>Расчёты</h3>
+          <p>Калькулятор, единицы, даты, ИМТ и проценты.</p>
+        </article>
       </div>
-    </section>
 
-    <section id="install" class="section">
-      <p class="eyebrow">Как установить</p>
-      <h2>Три шага</h2>
-      <ol class="steps">
-        <li><strong>Скачай APK</strong><span>Кнопка выше или любая версия из архива. Файл попадёт в «Загрузки».</span></li>
-        <li><strong>Открой файл</strong><span>Если Android спросит, разреши установку из этого источника.</span></li>
-        <li><strong>Готово</strong><span>Новая версия ставится поверх старой. Настройки и данные остаются.</span></li>
-      </ol>
-      <p class="note">APK — это готовое приложение. ZIP с исходниками нужен разработчикам для сборки, а не для установки.</p>
-    </section>
-
-    <section id="source" class="section">
-      <p class="eyebrow">Для разработчиков</p>
-      <h2>Исходники</h2>
-      <p class="lead small">
-        ZIP содержит проект Gradle: код приложения, зависимости, wrapper и workflow сборки.
-        Собрать можно так:
+      <p class="note">
+        Сейчас идёт закрытая разработка. В публичном доступе только этот демо-сайт: APK и исходники
+        появятся после стабилизации.
       </p>
-      <pre><code>unzip Aka-*-src.zip
-cd Aka-*
-./gradlew :app:assembleDebug -PdevInstall</code></pre>
-      <p class="note">Исходники доступны для версий, у которых в архиве есть кнопка «Исходники (ZIP)».</p>
     </section>
 
-    <section class="section faq">
-      <p class="eyebrow">Вопросы</p>
-      <h2>Коротко</h2>
-      <details>
-        <summary>Это безопасно?</summary>
-        <p>Это dev-сборки без рекламы и трекеров. Ставь только если доверяешь источнику. SHA-256 каждой версии указан в архиве.</p>
-      </details>
-      <details>
-        <summary>Почему файл такой большой?</summary>
-        <p>Внутри APK лежат офлайн-модели и голоса, поэтому приложение работает без интернета.</p>
-      </details>
-      <details>
-        <summary>Чем ZIP отличается от APK?</summary>
-        <p>APK устанавливается на телефон. ZIP — архив с исходным кодом, его распаковывают и собирают в APK.</p>
-      </details>
-      <details>
-        <summary>Куда сохраняется файл?</summary>
-        <p>В стандартную папку «Загрузки» (Download). Открыть можно через файловый менеджер или уведомление о загрузке.</p>
-      </details>
+    <section id="chat" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Демо</p>
+          <h2>Чат с Акой</h2>
+        </div>
+        <p class="section-note">Ответы считаются прямо в браузере. Сообщения не уходят на сервер.</p>
+      </div>
+
+      <div class="chat-shell">
+        <div id="chat-log" class="chat-log" aria-live="polite" aria-label="Сообщения чата"></div>
+
+        <form id="chat-form" class="chat-form" novalidate>
+          <label class="sr-only" for="chat-input">Сообщение для Аки</label>
+          <input id="chat-input" name="message" maxlength="300" placeholder="Напиши «привет» или «угадай число»…" autocomplete="off" required>
+          <button class="button primary" type="submit">Отправить</button>
+          <button id="chat-mic" class="button ghost mic" type="button" aria-label="Голосовой ввод" title="Говорить">🎙️</button>
+        </form>
+
+        <div class="chat-foot">
+          <span id="chat-status" class="tiny">Демо-режим. Ответы — локально, микрофон — силами браузера.</span>
+          <span class="chat-tools">
+            <button id="chat-voice" class="linklike" type="button" aria-pressed="false">Озвучка: выкл</button>
+            <button id="chat-clear" class="linklike" type="button">Очистить</button>
+          </span>
+        </div>
+
+        <noscript><p class="note">Для чата нужен JavaScript.</p></noscript>
+      </div>
+    </section>
+
+    <section id="bugs" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Обратная связь</p>
+          <h2>Баги</h2>
+        </div>
+        <p class="section-note">Нашёл ошибку — расскажи. Репорт откроется на GitHub, ничего не отправится без твоего подтверждения.</p>
+      </div>
+
+      <div class="split">
+        <form id="bug-form" class="card form" novalidate>
+          <label for="bug-what">Что случилось</label>
+          <textarea id="bug-what" maxlength="1500" rows="4" placeholder="Опиши ошибку: что ты сделал и что пошло не так" required></textarea>
+
+          <label for="bug-steps">Как повторить</label>
+          <textarea id="bug-steps" maxlength="1000" rows="3" placeholder="По шагам, если помнишь"></textarea>
+
+          <label for="bug-contact">Контакт для связи <span class="muted">(необязательно)</span></label>
+          <input id="bug-contact" maxlength="120" autocomplete="off" placeholder="Telegram, почта или ник">
+
+          <div class="honeypot" aria-hidden="true">
+            <label for="bug-extra">Не заполняйте это поле</label>
+            <input id="bug-extra" tabindex="-1" autocomplete="off">
+          </div>
+
+          <button class="button primary" type="submit">Открыть баг-репорт на GitHub</button>
+          <p class="tiny">Нужен аккаунт GitHub. Текст репорта можно проверить перед отправкой.</p>
+          <div id="bug-result" class="form-result" role="status"></div>
+        </form>
+
+        <aside class="card">
+          <h3>Что уже известно</h3>
+          <ul class="bugs-list">
+            <li><span class="dot warn" aria-hidden="true"></span>Голосовые команды иногда срабатывают не с первого раза.</li>
+            <li><span class="dot warn" aria-hidden="true"></span>На части устройств камера запускается с задержкой.</li>
+            <li><span class="dot warn" aria-hidden="true"></span>После обновления могут сбрасываться некоторые настройки.</li>
+            <li><span class="dot" aria-hidden="true"></span>Игры ещё проверяются на живых устройствах.</li>
+          </ul>
+          <p class="note">Это предрелизная версия. Список багов пополняется, поэтому публичного APK пока нет.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="status" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Стадия разработки</p>
+          <h2>Где мы сейчас</h2>
+        </div>
+        <p class="section-note">Версия 0.2.4 собрана для проверки, но публичного релиза ещё не было.</p>
+      </div>
+
+      <div class="status-grid">
+        <article class="card status-card">
+          <div class="status-top">
+            <span class="badge warn">В разработке</span>
+            <span class="tiny">обновлено 12 декабря 2026</span>
+          </div>
+          <h3>0.2.4 — стабилизация</h3>
+          <p>Игры и офлайн-функции уже в коде. Сначала исправляем баги и проверяем установку на разных Android.</p>
+          <div class="progress" role="progressbar" aria-label="Готовность к публичному релизу" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100">
+            <span style="width: 70%"></span>
+          </div>
+          <p class="tiny">Готовность к публичному релизу — около 70%.</p>
+        </article>
+
+        <article class="card">
+          <h3>Что готово</h3>
+          <ul class="checklist">
+            <li>Голосовые команды и офлайн-ответы</li>
+            <li>Будильник, таймер, напоминания</li>
+            <li>Заметки, покупки, секундомер</li>
+            <li>Камера и распознавание текста</li>
+            <li>Игры «Угадай число» и «Камень, ножницы, бумага»</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Что впереди</h3>
+          <ul class="checklist pending">
+            <li>Исправить известные баги</li>
+            <li>Проверить установку на разных Android</li>
+            <li>Выложить публичный APK и инструкцию</li>
+            <li>Сделать серверный личный кабинет</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="account" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Личный кабинет</p>
+          <h2>Профиль для Аки</h2>
+        </div>
+        <p class="section-note">Имя, озвучка и история чата. Пока локально, в этом браузере.</p>
+      </div>
+
+      <div class="account-grid">
+        <div id="account-guest" class="card">
+          <div class="tabs" role="tablist" aria-label="Вход или регистрация">
+            <button id="tab-login" class="tab active" type="button" role="tab" aria-selected="true" aria-controls="login-form">Вход</button>
+            <button id="tab-register" class="tab" type="button" role="tab" aria-selected="false" aria-controls="register-form">Регистрация</button>
+          </div>
+
+          <form id="login-form" class="form" novalidate>
+            <label for="login-name">Имя</label>
+            <input id="login-name" maxlength="30" autocomplete="username" required>
+
+            <label for="login-password">Пароль</label>
+            <input id="login-password" type="password" maxlength="100" autocomplete="current-password" required>
+
+            <button class="button primary" type="submit">Войти</button>
+            <div id="login-result" class="form-result" role="status"></div>
+          </form>
+
+          <form id="register-form" class="form" hidden novalidate>
+            <label for="register-name">Имя</label>
+            <input id="register-name" maxlength="30" autocomplete="username" required>
+
+            <label for="register-password">Пароль <span class="muted">(минимум 8 символов)</span></label>
+            <input id="register-password" type="password" maxlength="100" autocomplete="new-password" required>
+
+            <label for="register-password2">Повтори пароль</label>
+            <input id="register-password2" type="password" maxlength="100" autocomplete="new-password" required>
+
+            <button class="button primary" type="submit">Создать аккаунт</button>
+            <div id="register-result" class="form-result" role="status"></div>
+          </form>
+
+          <p class="tiny">Аккаунт локальный: данные не покидают браузер. Это демо, а не серверная авторизация.</p>
+        </div>
+
+        <div id="account-user" class="card" hidden>
+          <div class="account-head">
+            <div id="account-avatar" class="avatar" aria-hidden="true">А</div>
+            <div>
+              <h3 id="account-name">—</h3>
+              <p id="account-since" class="tiny"></p>
+            </div>
+          </div>
+
+          <dl class="stats">
+            <div><dt>Сообщений в чате</dt><dd id="account-messages">0</dd></div>
+            <div><dt>Режим</dt><dd>Демо</dd></div>
+            <div><dt>Защита</dt><dd>PBKDF2</dd></div>
+          </dl>
+
+          <label class="switch">
+            <input type="checkbox" id="account-voice">
+            <span>Озвучивать ответы Аки</span>
+          </label>
+
+          <div class="account-actions">
+            <button id="account-logout" class="button small ghost" type="button">Выйти</button>
+            <button id="account-delete" class="button small danger" type="button">Удалить аккаунт</button>
+          </div>
+
+          <p class="tiny">Пароль хранится только как хеш. История чата — в localStorage этого браузера.</p>
+        </div>
+
+        <aside class="card">
+          <h3>Зачем кабинет</h3>
+          <p>Имя нужно, чтобы Ака обращалась к тебе по имени. Настройки голоса и история чата сохраняются между визитами.</p>
+          <p class="note">Полноценный серверный кабинет появится вместе с релизом. Сейчас это локальное демо.</p>
+          <div class="shield"><span aria-hidden="true">🛡️</span> Пароль не хранится в открытом виде</div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="security" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Безопасность</p>
+          <h2>Защита на сайте</h2>
+        </div>
+        <p class="section-note">Что уже сделано и где границы статического сайта.</p>
+      </div>
+
+      <div class="security-grid">
+        <article class="card">
+          <h3>Что сделано</h3>
+          <ul class="checklist">
+            <li>Строгая CSP: только свои скрипты и стили</li>
+            <li>Пароль хешируется PBKDF2-SHA-256 со случайной солью</li>
+            <li>Ввод ограничен по длине и выводится без HTML</li>
+            <li>Защита от спама: лимиты на чат и баг-репорты</li>
+            <li>Блокировка входа после пяти неудачных попыток</li>
+            <li>Аккаунт и чат не отправляются на сервер</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Честно о границах</h3>
+          <p>Сайт статический, на GitHub Pages. Здесь нельзя сделать настоящую серверную авторизацию: браузерное хранилище можно очистить или подменить.</p>
+          <p class="note">Не используй настоящий пароль от других сервисов. Полноценная защита аккаунтов появится вместе с бэкендом и релизом.</p>
+          <div class="shield"><span aria-hidden="true">🔒</span> HTTPS и запрет внешних скриптов</div>
+        </article>
+      </div>
     </section>
   </main>
 
   <footer>
-    <span>Ака · dev-сборки</span>
-    <a href="https://github.com/stolbik/Aka-download">GitHub</a>
+    <span>Ака · демо-сайт · 2026</span>
+    <span>Публичного релиза пока нет</span>
   </footer>
 
-  <script src="releases.js"></script>
+  <script src="site.js"></script>
 </body>
 </html>

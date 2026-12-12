@@ -25,8 +25,21 @@
     return node;
   }
 
-  function shaList(body) {
-    return [...(body || "").matchAll(/SHA-256[:\s]+([a-f0-9]{64})/gi)].map((m) => m[1]);
+  function shaEntries(body) {
+    const entries = [];
+    for (const line of (body || "").split("\n")) {
+      if (!/SHA-256/i.test(line)) continue;
+      const hash = line.match(/\b([a-f0-9]{64})\b/i);
+      if (!hash) continue;
+      const label = line
+        .replace(/SHA-256/i, "")
+        .replace(hash[1], "")
+        .replace(/[():]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+      entries.push({ label: label || "APK", hash: hash[1] });
+    }
+    return entries;
   }
 
   function assetButton(asset, primary) {
@@ -72,9 +85,9 @@
       card.append(ul);
     }
 
-    const shas = shaList(release.body);
-    if (shas.length) {
-      card.append(el("div", "meta", `SHA-256: ${shas.join("  ")}`));
+    const shas = shaEntries(release.body);
+    for (const entry of shas) {
+      card.append(el("div", "meta", `SHA-256 ${entry.label}: ${entry.hash}`));
     }
 
     const actions = el("div", "actions");
@@ -85,7 +98,7 @@
       copy.type = "button";
       copy.addEventListener("click", async () => {
         try {
-          await navigator.clipboard.writeText(shas.join("\n"));
+          await navigator.clipboard.writeText(shas.map((entry) => entry.hash).join("\n"));
           copy.textContent = "Скопировано";
           setTimeout(() => (copy.textContent = "Копировать SHA-256"), 1500);
         } catch {

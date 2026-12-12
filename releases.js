@@ -163,7 +163,7 @@
       latestSource.href = zip.browser_download_url;
       latestSource.textContent = `Исходники (ZIP) · ${humanSize(zip.size)}`;
     } else {
-      latestSource.hidden = true;
+      latestSource.style.display = "none";
     }
   }
 

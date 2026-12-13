@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0f14">
+  <meta name="theme-color" content="#070c10">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta name="referrer" content="no-referrer">
-  <title>Ака — голосовой помощник</title>
-  <meta name="description" content="Ака — офлайн-голосовой помощник для Android. Сайт в разработке: демо-чат, баг-репорты и статус проекта.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎙️</text></svg>">
+  <title>Ака — офлайн-помощник для Android</title>
+  <meta name="description" content="Ака — голосовой помощник для Android. Понимает голос, отвечает без интернета, хранит ключи на телефоне. Демо-чат, офлайн-модели и установка APK.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2228%22 fill=%22%235eead4%22/><text x=%2250%22 y=%2272%22 font-size=%2262%22 font-family=%22Arial%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%2304211e%22>А</text></svg>">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -20,95 +20,244 @@
       <span>Ака</span>
     </a>
     <nav aria-label="Разделы сайта">
-      <a href="#aka">Ака</a>
+      <a href="#aka">Возможности</a>
+      <a href="#offline">Офлайн</a>
+      <a href="#install">Установка</a>
       <a href="#chat">Чат</a>
-      <a href="#bugs">Баги</a>
-      <a href="#status">Разработка</a>
+      <a href="#status">Статус</a>
       <a href="#account">Кабинет</a>
-      <a href="#security">Защита</a>
     </nav>
   </header>
 
   <main id="main">
     <section class="hero" id="top">
       <div class="hero-glow" aria-hidden="true"></div>
-      <p class="eyebrow">Офлайн-помощник для Android</p>
-      <h1>Ака</h1>
-      <p class="lead">
-        Голосом открывает приложения, ставит будильник и напоминания, ведёт заметки и покупки,
-        считает, играет и смотрит в камеру. Без интернета и без API-ключа.
-      </p>
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Android · офлайн-first</p>
+        <h1>Ака <span>рядом</span></h1>
+        <p class="lead">
+          Голосом открывает приложения, ставит будильник и напоминания, ведёт заметки,
+          считает и отвечает на вопросы. Модель живёт на телефоне — без облака и без
+          обязательного API-ключа.
+        </p>
 
-      <div class="notice" role="alert">
-        <strong>Важно.</strong>
-        Извините сейчас очень много багов и релиза ещё не было как только релиз будет то тут появится тут
+        <div class="hero-actions">
+          <a class="button primary" href="#chat">Попробовать демо-чат</a>
+          <a class="button ghost" href="#install">Как установить APK</a>
+        </div>
+
+        <ul class="hero-meta" aria-label="Главное о проекте">
+          <li><span aria-hidden="true">●</span> Qwen2.5 на телефоне</li>
+          <li><span aria-hidden="true">●</span> Ключи под замком</li>
+          <li><span aria-hidden="true">●</span> Без телеметрии</li>
+        </ul>
+
+        <div class="notice" role="alert">
+          <strong>Идёт стабилизация.</strong>
+          Публичного релиза пока нет. Тестовая сборка ставится вручную —
+          инструкция ниже учитывает предупреждение Google Play Protect.
+        </div>
       </div>
 
-      <div class="hero-actions">
-        <a class="button primary" href="#chat">Попробовать демо-чат</a>
-        <button class="button ghost" type="button" disabled aria-disabled="true">Скачать APK — скоро</button>
+      <div class="hero-art" aria-hidden="true">
+        <div class="float-chip chip-a">Без облака</div>
+        <div class="float-chip chip-b">491 МБ · офлайн</div>
+        <div class="phone">
+          <div class="phone-top"><span>9:41</span><span class="phone-status">▮▮▮</span></div>
+          <div class="phone-app">
+            <div class="phone-head">
+              <div class="phone-avatar">А</div>
+              <div class="phone-title"><strong>Ака</strong><span>офлайн · Qwen2.5</span></div>
+              <span class="live-dot" title="работает"></span>
+            </div>
+            <div class="phone-chat">
+              <div class="pb user">Поставь будильник на 7:30</div>
+              <div class="pb aka">Готово. Разбужу в 7:30 — будильник поставит система телефона.</div>
+              <div class="pb aka muted-bubble">Ответила локальная модель, без сети</div>
+            </div>
+            <div class="phone-model"><span class="dot-ok"></span> Qwen2.5-0.5B · 491 МБ · готово</div>
+            <div class="phone-input">Спросить Аку… <span>↑</span></div>
+          </div>
+        </div>
       </div>
-      <p class="tiny">Публичной сборки пока нет. Сайт — демо и витрина разработки.</p>
     </section>
 
     <section id="aka" class="section">
       <div class="section-head">
         <div>
           <p class="eyebrow">О проекте</p>
-          <h2>Что такое Ака</h2>
+          <h2>Что умеет Ака</h2>
         </div>
-        <p class="section-note">Голосовой помощник, который считает всё на телефоне и не отправляет данные в облако.</p>
+        <p class="section-note">Помощник, который считает на телефоне и не отправляет разговоры в облако.</p>
       </div>
 
       <div class="features">
         <article class="feature">
-          <span aria-hidden="true">🎙️</span>
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>
+          </span>
           <h3>Голос и текст</h3>
-          <p>Понимает команды и отвечает вслух. Работает офлайн.</p>
+          <p>Слышит команду, отвечает вслух. Основные сценарии работают без интернета.</p>
         </article>
         <article class="feature">
-          <span aria-hidden="true">⏰</span>
-          <h3>Будильник и таймер</h3>
-          <p>Напоминания, секундомер и время в городах.</p>
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>
+          </span>
+          <h3>Время и порядок</h3>
+          <p>Будильник, таймер, секундомер, напоминания и время в городах.</p>
         </article>
         <article class="feature">
-          <span aria-hidden="true">📝</span>
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+          </span>
           <h3>Заметки и покупки</h3>
-          <p>Списки, которые всегда под рукой.</p>
+          <p>Списки, которые всегда под рукой, и напоминания о важных делах.</p>
         </article>
         <article class="feature">
-          <span aria-hidden="true">📷</span>
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+          </span>
           <h3>Камера</h3>
-          <p>Опишет, что видит, и прочитает текст.</p>
+          <p>Опишет, что видит, прочитает текст и поможет разобраться в окружении.</p>
         </article>
         <article class="feature">
-          <span aria-hidden="true">🎲</span>
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 8h16v12H4zM8 8l2-4h4l2 4"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></svg>
+          </span>
           <h3>Игры</h3>
-          <p>«Угадай число» и «Камень, ножницы, бумага».</p>
+          <p>«Угадай число» и «Камень, ножницы, бумага» — прямо в разговоре.</p>
         </article>
         <article class="feature">
-          <span aria-hidden="true">🧮</span>
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 5h14v14H5z"/><path d="M8 9h8M8 13h3M14 13h2M8 17h8"/></svg>
+          </span>
           <h3>Расчёты</h3>
-          <p>Калькулятор, единицы, даты, ИМТ и проценты.</p>
+          <p>Калькулятор, единицы, даты, проценты и ИМТ — без внешних сервисов.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="offline" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Офлайн-модели</p>
+          <h2>Мозг на телефоне</h2>
+        </div>
+        <p class="section-note">Скачал один раз — дальше Ака отвечает без сети. Файлы проверяются по размеру и SHA-256.</p>
+      </div>
+
+      <div class="offline-grid">
+        <article class="model-hero">
+          <div class="model-badge">Рекомендуется</div>
+          <h3>Qwen2.5-0.5B-Instruct</h3>
+          <p>Быстрый старт: помещается почти на любой современный телефон и отвечает за секунды.</p>
+          <div class="model-stats">
+            <div><strong>491</strong><span>МБ</span></div>
+            <div><strong>~6</strong><span>ток/с</span></div>
+            <div><strong>4+</strong><span>ГБ RAM</span></div>
+          </div>
+          <ul class="checklist compact">
+            <li>Работает на встроенном llama.cpp</li>
+            <li>Без «размышлений» — сразу отвечает</li>
+            <li>Скачивание продолжается после обрыва</li>
+          </ul>
+        </article>
+
+        <div class="model-list">
+          <article class="model-row">
+            <div><h3>Qwen3-0.6B</h3><p>Чуть умнее, но требует отключения режима размышлений.</p></div>
+            <span class="model-size">397 МБ</span>
+          </article>
+          <article class="model-row">
+            <div><h3>TinyLlama 1.1B</h3><p>Компромисс между скоростью и качеством для 6–8 ГБ RAM.</p></div>
+            <span class="model-size">669 МБ</span>
+          </article>
+          <article class="model-row">
+            <div><h3>Qwen3-1.7B</h3><p>Лучше держит контекст. Нужно больше памяти и терпения.</p></div>
+            <span class="model-size">1,1 ГБ</span>
+          </article>
+          <article class="model-row">
+            <div><h3>Gemma 2 2B / Phi-3 mini</h3><p>Для мощных телефонов: качество выше, скорость ниже.</p></div>
+            <span class="model-size">1,7–2,4 ГБ</span>
+          </article>
+          <p class="note">
+            Если Hugging Face не отвечает, приложение само пробует зеркало ModelScope.
+            Скачанные модели лежат в приватной папке приложения и не попадают в облако.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Установка</p>
+          <h2>Поставить Аку на телефон</h2>
+        </div>
+        <p class="section-note">APK не из Google Play, поэтому система может показать предупреждение. Это ожидаемо.</p>
+      </div>
+
+      <div class="steps">
+        <article class="step">
+          <span class="step-num">01</span>
+          <h3>Скачать APK</h3>
+          <p>Возьми файл <code>Aka-…-dev.apk</code> из «Загрузок» или от разработчика. Сверь SHA-256, если он указан рядом со сборкой.</p>
+        </article>
+        <article class="step">
+          <span class="step-num">02</span>
+          <h3>Разрешить установку</h3>
+          <p>Открой файл в «Файлах». Если Android спросит про установку из неизвестного источника — разреши только для «Файлов» или браузера.</p>
+        </article>
+        <article class="step">
+          <span class="step-num">03</span>
+          <h3>Обойти Play Protect</h3>
+          <p>На экране проверки нажми <strong>«Подробнее»</strong> → <strong>«Всё равно установить»</strong>. Кнопка может называться «Установить без проверки».</p>
         </article>
       </div>
 
-      <p class="note">
-        Сейчас идёт закрытая разработка. В публичном доступе только этот демо-сайт: APK и исходники
-        появятся после стабилизации.
-      </p>
+      <div class="callout warn-callout">
+        <div class="callout-icon" aria-hidden="true">!</div>
+        <div>
+          <h3>Если Play Protect не даёт нажать «Установить»</h3>
+          <p>
+            Открой Play Маркет → профиль → <strong>Play Protect</strong> → шестерёнка →
+            временно выключи «Проверять приложения». Установи Аку и включи защиту обратно.
+            Для повторной установки обновления поверх старой версии выключать защиту обычно не нужно:
+            APK подписан тем же ключом.
+          </p>
+        </div>
+      </div>
+
+      <div class="install-extra">
+        <article class="mini-card">
+          <h3>Через ADB</h3>
+          <p>Если есть компьютер и включена отладка по USB:</p>
+          <pre><code>adb install -r Aka-….apk</code></pre>
+          <p class="tiny">Это самый предсказуемый путь: Play Protect не вмешивается в установку по кабелю.</p>
+        </article>
+        <article class="mini-card">
+          <h3>Почему появляется предупреждение</h3>
+          <p>Ака запрашивает микрофон, уведомления, доступ к файлам и окна поверх других приложений. Для помощника это нормально, но Play Protect видит APK не из магазина и перестраховывается.</p>
+          <p class="tiny">Подпись и целостность APK проверяются, но это не заменяет проверку Google.</p>
+        </article>
+      </div>
     </section>
 
     <section id="chat" class="section">
       <div class="section-head">
         <div>
           <p class="eyebrow">Демо</p>
-          <h2>Чат с Акой</h2>
+          <h2>Поговорить с Акой</h2>
         </div>
         <p class="section-note">Ответы считаются прямо в браузере. Сообщения не уходят на сервер.</p>
       </div>
 
       <div class="chat-shell">
+        <div class="chat-top">
+          <div class="chat-avatar">А</div>
+          <div><strong>Ака</strong><span>демо-режим · без сети</span></div>
+          <span class="live-dot" aria-hidden="true"></span>
+        </div>
         <div id="chat-log" class="chat-log" aria-live="polite" aria-label="Сообщения чата"></div>
 
         <form id="chat-form" class="chat-form" novalidate>
@@ -168,7 +317,7 @@
             <li><span class="dot warn" aria-hidden="true"></span>После обновления могут сбрасываться некоторые настройки.</li>
             <li><span class="dot" aria-hidden="true"></span>Игры ещё проверяются на живых устройствах.</li>
           </ul>
-          <p class="note">Это предрелизная версия. Список багов пополняется, поэтому публичного APK пока нет.</p>
+          <p class="note">Это предрелизная версия. Чем точнее репорт, тем быстрее починим.</p>
         </aside>
       </div>
     </section>
@@ -186,14 +335,14 @@
         <article class="card status-card">
           <div class="status-top">
             <span class="badge warn">В разработке</span>
-            <span class="tiny">обновлено 12 декабря 2026</span>
+            <span class="tiny">обновлено 13 декабря 2026</span>
           </div>
           <h3>Стабилизация перед релизом</h3>
-          <p>Игры и офлайн-функции уже в коде. Сначала исправляем баги и проверяем установку на разных Android.</p>
-          <div class="progress" role="progressbar" aria-label="Готовность к публичному релизу" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100">
-            <span style="width: 70%"></span>
+          <p>Офлайн-модели, аккаунты и установка уже проверяются на живых Android. Сначала закрываем баги, потом публичный APK.</p>
+          <div class="progress" role="progressbar" aria-label="Готовность к публичному релизу" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100">
+            <span style="width: 78%"></span>
           </div>
-          <p class="tiny">Готовность к публичному релизу — около 70%.</p>
+          <p class="tiny">Готовность к публичному релизу — около 78%.</p>
         </article>
 
         <article class="card">
@@ -203,7 +352,8 @@
             <li>Будильник, таймер, напоминания</li>
             <li>Заметки, покупки, секундомер</li>
             <li>Камера и распознавание текста</li>
-            <li>Игры «Угадай число» и «Камень, ножницы, бумага»</li>
+            <li>Офлайн-модели с зеркалом загрузки</li>
+            <li>Шифрованные аккаунты на ПК</li>
           </ul>
         </article>
 
@@ -212,7 +362,7 @@
           <ul class="checklist pending">
             <li>Исправить известные баги</li>
             <li>Проверить установку на разных Android</li>
-            <li>Выложить публичный APK и инструкцию</li>
+            <li>Выложить публичный APK</li>
             <li>Сделать серверный личный кабинет</li>
           </ul>
         </article>
@@ -333,8 +483,8 @@
   </main>
 
   <footer>
-    <span>Ака · демо-сайт · 2026</span>
-    <span>Публичного релиза пока нет</span>
+    <span>Ака · офлайн-помощник · 2026</span>
+    <span>Демо-сайт. Публичного релиза пока нет.</span>
   </footer>
 
   <script src="site.js"></script>

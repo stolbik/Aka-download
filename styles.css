@@ -934,6 +934,9 @@ textarea { resize: vertical; min-height: 82px; }
 }
 .security-grid p { color: var(--muted); font-size: .9rem; }
 
+footer a { color: var(--muted); text-decoration: none; }
+footer a:hover { color: var(--fg); text-decoration: underline; }
+
 footer {
   display: flex;
   flex-wrap: wrap;

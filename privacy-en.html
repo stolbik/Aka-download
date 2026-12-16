@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aka — Privacy Policy</title>
+<style>
+  :root { color-scheme: light dark; --fg:#15171a; --muted:#5b6470; --bg:#ffffff; --card:#f4f6f8; --accent:#2563eb; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#e8eaed; --muted:#a8b0ba; --bg:#111315; --card:#1b1f23; --accent:#7aa2ff; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 40px 20px 80px; }
+  h1 { font-size: 2rem; line-height:1.2; margin: 0 0 8px; }
+  h2 { font-size: 1.25rem; margin: 36px 0 10px; }
+  h3 { font-size: 1.05rem; margin: 22px 0 6px; }
+  p, li { color: var(--fg); }
+  .lead { color: var(--muted); font-size: 1.05rem; }
+  .card { background: var(--card); border-radius: 14px; padding: 18px 20px; margin: 22px 0; }
+  .muted { color: var(--muted); }
+  a { color: var(--accent); }
+  code { background: var(--card); padding: 1px 5px; border-radius: 5px; font-size: .92em; }
+  ul { padding-left: 1.25rem; }
+  table { width:100%; border-collapse: collapse; margin: 14px 0; }
+  th, td { text-align:left; vertical-align:top; padding: 10px 12px; border-bottom:1px solid color-mix(in srgb, var(--muted) 30%, transparent); }
+  th { font-weight:600; }
+  .lang { font-size:.9rem; color:var(--muted); margin-bottom: 22px; }
+  @media (max-width:600px){ main{padding-top:26px} h1{font-size:1.6rem} table{font-size:.92rem} th,td{padding:8px} }
+</style>
+</head>
+<body>
+<main>
+  <div class="lang"><a href="privacy.html">Русская версия</a></div>
+  <h1>Aka Privacy Policy</h1>
+  <p class="lead">Effective December 16, 2026. Applies to the Aka app (package <code>com.wangzan101.mika</code>) for Android.</p>
+
+  <div class="card">
+    <strong>In short.</strong> Aka has no server of its own. The app runs on your phone and sends data only to the providers you connect yourself (for example, the AI service you choose, a search provider, a messenger, or your own remote gateway). The developer does not receive your chats, files, screen, voice, or API keys, and does not sell data.
+  </div>
+
+  <h2>1. Who processes data</h2>
+  <p>Aka is a local AI assistant for Android. It is distributed by the developer known as <strong>stolbik</strong> (“we”). You can reach us via <a href="https://github.com/stolbik/Aka/issues">GitHub Issues</a>. Use the same channel for data questions and deletion requests; the public contact email for Google Play is shown on the store listing.</p>
+
+  <h2>2. What data is processed</h2>
+  <p>Everything below is stored on your phone until you send it to a service you chose or make a backup.</p>
+
+  <h3>Messages, files, and settings</h3>
+  <ul>
+    <li>the text of your messages and answers, chat history, memory and the profile you fill in;</li>
+    <li>attachments: documents, images, video, audio, archives and other files you pick or create in the workspace;</li>
+    <li>app settings, connected services, model lists and selected roles;</li>
+    <li>API keys, tokens and passwords for connected services — encrypted with the Android Keystore.</li>
+  </ul>
+
+  <h3>Voice, camera, and screen</h3>
+  <ul>
+    <li>microphone audio — during voice input, a voice conversation or an AI call; the transcript and answer may be sent to the voice/AI service you selected;</li>
+    <li>camera images — only when you open the camera yourself or allow a web page to use it;</li>
+    <li>screen content and interface elements — when you enable screen tools, accessibility or remote control. This is required for the assistant to carry out your task.</li>
+  </ul>
+
+  <h3>Location</h3>
+  <p>Approximate or precise location is used only if you grant it to the app or to a web page in the built-in browser. Aka does not track your location in the background: the Google Play version does not request <code>ACCESS_BACKGROUND_LOCATION</code>.</p>
+
+  <h3>Contacts, SMS, call log, and health</h3>
+  <p>In the full (sideload) build, some tools may request access to contacts, SMS, call log and Health Connect — only after your explicit permission and only when you invoke that feature. <strong>The Google Play version does not request these permissions and those features are disabled.</strong></p>
+
+  <h3>Calendar, alarms, and notifications</h3>
+  <p>With your permission, the app may read and create calendar events, set alarms and timers, show reminders and notifications, and read notifications from selected apps if you enable proactive suggestions.</p>
+
+  <h3>Diagnostics</h3>
+  <p>Execution logs, task screenshots and token statistics are stored locally. They are not sent anywhere automatically. You can delete them in settings or send a report manually (for example, via GitHub Issues or an OTLP collector you configure).</p>
+
+  <h2>3. Who receives data</h2>
+  <p>Only as a result of your action and only to recipients you choose:</p>
+  <table>
+    <tr><th>Recipient</th><th>What and when</th></tr>
+    <tr><td>AI model provider (OpenAI-compatible API, Anthropic, Google, DeepSeek, OpenRouter, a local server, etc.)</td><td>Messages, context, attachments, images, audio and tool results — on every request to the selected model.</td></tr>
+    <tr><td>Web search service</td><td>The search query — when you or the assistant perform a search.</td></tr>
+    <tr><td>GitHub and update mirrors</td><td>Version check and downloads of updates/voice packs. In the Google Play version updates are installed by the store and the app does not download APKs.</td></tr>
+    <tr><td>Your remote gateway or MCP server</td><td>Tasks and results — if you enable “Connect from computer” and configure a gateway.</td></tr>
+    <tr><td>Telegram, Discord, Slack, WeChat</td><td>Messages and files — if you connect the corresponding bot.</td></tr>
+    <tr><td>Your OTLP collector</td><td>Execution traces — only when you press the send button.</td></tr>
+    <tr><td>System browser, email, messengers, installer</td><td>Only the data you pass via “Share” or by opening a link.</td></tr>
+  </table>
+  <p>We do not sell data, use it for advertising, or share it with ad networks. The app contains no advertising or analytics SDKs.</p>
+
+  <h2>4. What the developer does not receive</h2>
+  <p>We have no servers that receive your chats, files, screen, voice or keys. We cannot remotely read your data or disable an individual account. The only information we may receive is what you choose to send us: an issue, an email, a diagnostic report, or a public Google Play review.</p>
+
+  <h2>5. Storage and deletion</h2>
+  <ul>
+    <li>Data is stored in the app's private directory on the phone and in backups you create.</li>
+    <li>API keys, memory and profile are encrypted with an Android Keystore key. When the app is uninstalled the key is destroyed, and old backups without a password cannot be restored.</li>
+    <li>You can delete data with the clear button in settings, by deleting backups, or by uninstalling the app. Some data may remain in files you exported and in the history of an external service you used — that service's policy applies there.</li>
+    <li>Automatic backups are always password-encrypted. Older unencrypted ZIP backups created by previous versions can be deleted manually.</li>
+  </ul>
+
+  <h2>6. Security</h2>
+  <ul>
+    <li>Connections to remote services require HTTPS. Unencrypted HTTP is allowed only for local and private network addresses; remote HTTP is blocked when you add a provider.</li>
+    <li>Release builds do not open WebView remote debugging and do not trust user-installed root certificates.</li>
+    <li>Backups are encrypted with AES-256-GCM using a password-derived key (PBKDF2-HMAC-SHA256).</li>
+    <li>App lock uses the Android system PIN/pattern; Aka does not store its own password.</li>
+    <li>External scripts can create tasks only when the switch is on and with a per-device token.</li>
+  </ul>
+  <p>No system guarantees absolute protection. If the phone is lost or infected, data may be compromised. Use a screen lock, system updates and a backup password.</p>
+
+  <h2>7. Permissions</h2>
+  <p>The app requests permissions as features are used: microphone, camera, notifications, calendar, location, access to selected photos/files, accessibility, and display over other apps. You can deny any permission; the corresponding feature will simply not work. The Google Play version does not request SMS, call log, contacts, Health Connect, all-files access, app usage history, or APK installation.</p>
+
+  <h2>8. Children</h2>
+  <p>The app is not intended for children under 13 and does not knowingly collect data about children. If you are a parent and believe a child sent data through a connected service, refer to that service's policy and delete the data in the app.</p>
+
+  <h2>9. Changes</h2>
+  <p>We may update this policy when features or legal requirements change. The new version is published on this page with a new date. Material changes will be shown in the app or in the update description.</p>
+
+  <h2>10. Contact</h2>
+  <p>Questions, deletion requests and complaints: <a href="https://github.com/stolbik/Aka/issues">github.com/stolbik/Aka/issues</a>. The developer's public contact email is shown on the Google Play listing.</p>
+  <p class="muted">This page uses no cookies, analytics or third-party trackers.</p>
+</main>
+</body>
+</html>

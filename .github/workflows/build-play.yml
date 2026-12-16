@@ -1,0 +1,91 @@
+name: Aka Play bundle
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [aka-build]
+    paths:
+      - ".github/workflows/build-play.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: stolbik/Aka
+          ref: main
+          ssh-key: ${{ secrets.AKA_DEPLOY_KEY }}
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: "platform-tools platforms;android-36 build-tools;35.0.0"
+
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic
+
+      - name: Decode Aka upload key
+        env:
+          AKA_KEYSTORE_B64: ${{ secrets.AKA_KEYSTORE_B64 }}
+        run: |
+          set -euo pipefail
+          if [ -z "$AKA_KEYSTORE_B64" ]; then
+            echo "::error::AKA_KEYSTORE_B64 не задан: Play-сборку нельзя подписать."
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/aka"
+          printf '%s' "$AKA_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/aka/aka-upload.jks"
+          echo "AKA_STORE_FILE=$RUNNER_TEMP/aka/aka-upload.jks" >> "$GITHUB_ENV"
+
+      - name: Fetch Piper voice model
+        run: bash tools/voice-models/fetch_piper.sh
+
+      - name: Build Play AAB
+        env:
+          AKA_STORE_PASSWORD: ${{ secrets.AKA_KEYSTORE_PASSWORD }}
+          AKA_KEY_PASSWORD: ${{ secrets.AKA_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          ARGS="-PakaStoreFile=$AKA_STORE_FILE -PakaStorePassword=$AKA_STORE_PASSWORD -PakaKeyAlias=aka -PakaKeyPassword=$AKA_KEY_PASSWORD"
+          ./gradlew :app:bundlePlay $ARGS --stacktrace
+
+      - name: Verify and measure AAB
+        run: |
+          set -euo pipefail
+          aab="$(ls -1 app/build/outputs/bundle/play/*.aab | head -n1)"
+          test -n "$aab"
+          jarsigner -verify "$aab"
+          sha256sum "$aab" | tee "$RUNNER_TEMP/aka-play.sha256"
+          ls -lh "$aab"
+          unzip -l "$aab" | tail -n 3
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Aka-Play-AAB
+          path: app/build/outputs/bundle/play/*.aab
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload AAB to draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="aka-play-aab"
+          if ! gh api --paginate "repos/${GITHUB_REPOSITORY}/releases?per_page=100" \
+              --jq '.[].tag_name' | grep -Fxq "$tag"; then
+            gh release create "$tag" -R "$GITHUB_REPOSITORY" --draft --title "Aka Play AAB" \
+              --notes "Подписанный Android App Bundle для Google Play. Скачать: gh release download $tag"
+          fi
+          gh release upload "$tag" -R "$GITHUB_REPOSITORY" app/build/outputs/bundle/play/*.aab --clobber
+          echo "AAB: https://github.com/${GITHUB_REPOSITORY}/releases/tag/${tag}" >> "$GITHUB_STEP_SUMMARY"

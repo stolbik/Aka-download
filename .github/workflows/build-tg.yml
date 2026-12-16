@@ -1,0 +1,104 @@
+name: Aka Telegram APK
+on:
+  push:
+    branches: [aka-build]
+    paths:
+      - ".github/workflows/build-tg.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  tg:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: stolbik/Aka
+          ref: main
+          ssh-key: ${{ secrets.AKA_DEPLOY_KEY }}
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: "platform-tools platforms;android-36 build-tools;35.0.0"
+
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic
+
+      - name: Decode stable Aka signing key
+        env:
+          AKA_KEYSTORE_B64: ${{ secrets.AKA_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$AKA_KEYSTORE_B64" ]; then
+            mkdir -p "$RUNNER_TEMP/aka"
+            printf '%s' "$AKA_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/aka/aka-debug.jks"
+            echo "AKA_STORE_FILE=$RUNNER_TEMP/aka/aka-debug.jks" >> "$GITHUB_ENV"
+          else
+            echo "::warning::AKA_KEYSTORE_B64 не задан: APK будет подписан случайным debug-ключом."
+          fi
+
+      - name: Fetch Piper voice model
+        run: bash tools/voice-models/fetch_piper.sh
+
+      - name: Build Telegram APK
+        env:
+          AKA_STORE_PASSWORD: ${{ secrets.AKA_KEYSTORE_PASSWORD }}
+          AKA_KEY_PASSWORD: ${{ secrets.AKA_KEY_PASSWORD }}
+        run: |
+          ARGS=""
+          if [ -n "${AKA_STORE_FILE:-}" ]; then
+            ARGS="-PakaStoreFile=$AKA_STORE_FILE -PakaStorePassword=$AKA_STORE_PASSWORD -PakaKeyAlias=aka -PakaKeyPassword=$AKA_KEY_PASSWORD"
+          fi
+          ./gradlew :app:assembleTg $ARGS --stacktrace
+
+      - name: Verify Telegram APK
+        run: |
+          set -euo pipefail
+          apk="$(find app/build/outputs/apk/tg -name '*.apk' | head -n1)"
+          echo "APK: $apk"
+          ls -lh "$apk"
+          sha256sum "$apk" | tee "$RUNNER_TEMP/aka-tg.sha256"
+          unzip -t "$apk" >/dev/null
+          BT="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n1)"
+          "$BT/apksigner" verify --print-certs "$apk" | tee "$RUNNER_TEMP/aka-tg-certs.txt"
+          AAPT="$BT/aapt"
+          [ -x "$AAPT" ] || AAPT="$BT/aapt2"
+          "$AAPT" dump badging "$apk" | grep -E "^package:|sdkVersion|targetSdkVersion" | head -5
+          if "$AAPT" dump permissions "$apk" | grep -qE "RECEIVE_SMS|READ_SMS|SEND_SMS|READ_CALL_LOG|WRITE_CALL_LOG|READ_CONTACTS|WRITE_CONTACTS|ACCESS_BACKGROUND_LOCATION|MANAGE_EXTERNAL_STORAGE|QUERY_ALL_PACKAGES|REQUEST_INSTALL_PACKAGES|USE_FULL_SCREEN_INTENT"; then
+            echo "::error::Telegram APK contains restricted permissions"
+            exit 1
+          fi
+          echo "Restricted permissions: none." >> "$GITHUB_STEP_SUMMARY"
+          grep -E "Signer #1 certificate (DN|SHA-256)" "$RUNNER_TEMP/aka-tg-certs.txt" >> "$GITHUB_STEP_SUMMARY" || true
+          cat "$RUNNER_TEMP/aka-tg.sha256" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        id: artifact
+        continue-on-error: true
+        with:
+          name: Aka-Telegram-APK
+          path: app/build/outputs/apk/tg/*.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload APK to draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="aka-tg-apk"
+          if ! gh api --paginate "repos/${GITHUB_REPOSITORY}/releases?per_page=100" \
+              --jq '.[].tag_name' | grep -Fxq "$tag"; then
+            gh release create "$tag" -R "$GITHUB_REPOSITORY" --draft --title "Aka Telegram APK" \
+              --notes "Сборка Аки для Telegram-канала. Скачать: gh release download $tag"
+          fi
+          gh release upload "$tag" -R "$GITHUB_REPOSITORY" app/build/outputs/apk/tg/*.apk --clobber
+          echo "APK: https://github.com/${GITHUB_REPOSITORY}/releases/tag/${tag}" >> "$GITHUB_STEP_SUMMARY"
